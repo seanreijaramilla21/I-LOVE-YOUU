@@ -1,0 +1,135 @@
+body{
+  margin:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Segoe UI, Arial;
+  overflow:hidden;
+}
+
+/* Heart background */
+.heart-container {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:0;
+}
+
+.heart {
+  position:relative;
+  width:25vmin;       /* responsive width */
+  height:25vmin;      /* responsive height */
+  background-color:rgba(255,77,109,0.6); /* semi-transparent */
+  transform:rotate(-45deg);
+  animation: heartbeat 1s infinite, glow 2s infinite alternate;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:4vmin;    /* responsive font */
+  font-weight:bold;
+  color:white;
+  text-align:center;
+  text-shadow: 0 0 15px rgba(255,77,109,0.7);
+  box-shadow: 0 0 30px rgba(255,77,109,0.5);
+}
+
+/* Heart shape using pseudo elements */
+.heart::before,
+.heart::after {
+  content:"";
+  position:absolute;
+  width:25vmin;  /* responsive */
+  height:25vmin; /* responsive */
+  background-color:rgba(255,77,109,0.6);
+  border-radius:50%;
+  box-shadow: 0 0 30px rgba(255,77,109,0.5);
+}
+
+.heart::before {
+  top:-12.5vmin;   /* half of height */
+  left:0;
+}
+
+.heart::after {
+  top:0;
+  left:12.5vmin;  /* half of width */
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1) rotate(-45deg); }
+  25% { transform: scale(1.1) rotate(-45deg); }
+  50% { transform: scale(1.2) rotate(-45deg); }
+  75% { transform: scale(1.1) rotate(-45deg); }
+}
+
+/* Glow effect */
+@keyframes glow {
+  0% { box-shadow: 0 0 30px rgba(255,77,109,0.5); }
+  100% { box-shadow: 0 0 60px rgba(255,77,109,0.9); }
+}
+
+/* Dialog windows */
+.hidden { display:none; }
+
+.dialog {
+  width:420px;
+  background:#f3f3f3;
+  border:1px solid #bfbfbf;
+  border-radius:6px;
+  box-shadow:0 14px 30px rgba(0,0,0,0.6);
+  position:absolute;
+  padding-bottom:10px;
+  z-index:1; /* above heart */
+}
+
+.header {
+  background:#7f1f1f;
+  color:#fff;
+  padding:10px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+}
+
+.close {
+  cursor:pointer;
+  padding:0 6px;
+}
+
+.body {
+  display:flex;
+  padding:20px;
+  gap:15px;
+}
+
+.info-icon {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(#dbeeff,#a6c8ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.msg {
+  font-size:16px;
+}
+
+.footer {
+  padding:10px 15px;
+  text-align:right;
+}
+
+.btn {
+  padding:5px 22px;
+  border:1px solid #b1b1b1;
+  border-radius:4px;
+  background:#e9e9e9;
+  font-weight:bold;
+  cursor:pointer;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Window Chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Heart background -->
+<div class="heart-container">
+  <div class="heart">MONICA</div>
+</div>
+
+<!-- Window 1 -->
+<div id="window1" class="dialog">
+  <div class="header">
+    <div class="title">From Your Baby Sean</div>
+    <div class="close" onclick="closeWindow('window1')">✕</div>
+  </div>
+  <div class="body">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#2e6cf6"/>
+        <path d="M12 8.5v.01M11 12.5h2v5h-2z" stroke="#fff" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="msg">Hi my pretty nurse</div>
+  </div>
+  <div class="footer">
+    <button class="btn" onclick="nextWindow('window1','window2')">OK</button>
+  </div>
+</div>
+
+<!-- Window 2 -->
+<div id="window2" class="dialog hidden">
+  <div class="header">
+    <div class="title">My Baby Love Monica</div>
+    <div class="close" onclick="closeWindow('window2')">✕</div>
+  </div>
+  <div class="body">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#2e6cf6"/>
+        <path d="M12 8.5v.01M11 12.5h2v5h-2z" stroke="#fff" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="msg">Good Morning Baby!!</div>
+  </div>
+  <div class="footer">
+    <button class="btn" onclick="nextWindow('window2','window3')">OK</button>
+  </div>
+</div>
+
+<!-- Window 3 -->
+<div id="window3" class="dialog hidden">
+  <div class="header">
+    <div class="title">My pretty Nurse</div>
+    <div class="close" onclick="closeWindow('window3')">✕</div>
+  </div>
+  <div class="body">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#2e6cf6"/>
+        <path d="M12 8.5v.01M11 12.5h2v5h-2z" stroke="#fff" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="msg">I love you so much Baby!!</div>
+  </div>
+  <div class="footer">
+    <button class="btn" onclick="closeWindow('window3')">OK</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
